@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conscientização e Prevenção ao Cyberbullying</title>
+    <style>
+        /* ===================================================
+           ESTILOS BASE E VARIÁVEIS (PADRÃO E ALTO CONTRASTE)
+           =================================================== */
+        :root {
+            --bg-primary: #f4f6f9;
+            --bg-card: #ffffff;
+            --text-color: #2c3e50;
+            --primary-color: #1a5276;
+            --secondary-color: #2980b9;
+            --accent-color: #c0392b;
+            --border-color: #dcdde1;
+            --font-size-base: 1rem;
+        }
+
+        /* Tema de Alto Contraste */
+        body.high-contrast {
+            --bg-primary: #000000;
+            --bg-card: #121212;
+            --text-color: #ffff00;
+            --primary-color: #00ffff;
+            --secondary-color: #ffffff;
+            --accent-color: #ff0055;
+            --border-color: #ffffff;
+        }
+
+        html {
+            font-size: var(--font-size-base);
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-primary);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ===================================================
+           BARRA DE ACESSIBILIDADE E CABEÇALHO
+           =================================================== */
+        .accessibility-bar {
+            background-color: #111;
+            color: #fff;
+            padding: 0.5rem 1rem;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .accessibility-bar button {
+            background-color: #333;
+            color: #fff;
+            border: 1px solid #fff;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .accessibility-bar button:focus,
+        .accessibility-bar button:hover {
+            outline: 3px solid #f1c40f;
+            background-color: #555;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        body.high-contrast header {
+            color: var(--text-color);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        nav {
+            background-color: var(--secondary-color);
+            padding: 0.5rem;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 5px 10px;
+        }
+
+        body.high-contrast nav a {
+            color: var(--text-color);
+        }
+
+        nav a:focus, nav a:hover {
+            text-decoration: underline;
+            outline: 2px solid #ffffff;
+        }
+
+        /* ===================================================
+           CONTEÚDO PRINCIPAL
+           =================================================== */
+        main {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        h1, h2, h3 {
+            color: var(--primary-color);
+        }
+
+        body.high-contrast h1,
+        body.high-contrast h2,
+        body.high-contrast h3 {
+            color: var(--text-color);
+        }
+
+        .highlight-box {
+            border-left: 5px solid var(--accent-color);
+            background-color: rgba(192, 57, 43, 0.05);
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        /* ===================================================
+           MÍDIA ACESSÍVEL (IMAGENS E VÍDEOS)
+           =================================================== */
+        .media-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .media-card {
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            border-radius: 6px;
+        }
+
+        img, iframe {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+
+        figcaption {
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        /* ===================================================
+           RODAPÉ E CONTATOS
+           =================================================== */
+        footer {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            text-align: center;
+            padding: 1.5rem 1rem;
+            margin-top: 2rem;
+        }
+
+        body.high-contrast footer {
+            color: var(--text-color);
+            border-top: 2px solid var(--border-color);
+        }
+
+        .btn-help {
+            background-color: var(--accent-color);
+            color: #fff;
+            padding: 10px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .btn-help:focus, .btn-help:hover {
+            outline: 3px solid #f1c40f;
+        }
+    </style>
+</head>
+<body>
+
+    <aside aria-label="Ferramentas de Acessibilidade" class="accessibility-bar">
+        <span>Acessibilidade:</span>
+        <button id="btn-contrast" aria-label="Alternar Alto Contraste">Alto Contraste</button>
+        <button id="btn-increase-font" aria-label="Aumentar tamanho do texto">A+</button>
+        <button id="btn-decrease-font" aria-label="Diminuir tamanho do texto">A-</button>
+        <button id="btn-reset-font" aria-label="Restaurar tamanho do texto original">A Normal</button>
+    </aside>
+
+    <header role="banner">
+        <h1>Conscientização sobre Cyberbullying</h1>
+        <p>Projeto de Prevenção e Acolhimento — Colégio Integrado (1.500 Alunos)</p>
+    </header>
+
+    <nav role="navigation" aria-label="Menu principal">
+        <ul>
+            <li><a href="#conceitos">Conceitos</a></li>
+            <li><a href="#leis">Legislação</a></li>
+            <li><a href="#causas">Causas</a></li>
+            <li><a href="#solucoes">Soluções na Escola</a></li>
+            <li><a href="#midia">Mídia</a></li>
+            <li><a href="#ajuda">Ajuda</a></li>
+        </ul>
+    </nav>
+
+    <main role="main">
+
+        <section id="conceitos" tabindex="-1">
+            <h2>1. O que é Cyberbullying?</h2>
+            <p>O <strong>cyberbullying</strong> é a prática de violência física ou psicológica, intencional e repetitiva, exercida por meio das Tecnologias de Informação e Comunicação (redes sociais, aplicativos de mensagem, jogos online, etc.).</p>
+            <p>Diferente do bullying tradicional, ele possui alcance ampliado devido à rapidez da internet, capacidade de disseminação 24 horas por dia e possibilidade de anonimato do agressor.</p>
+        </section>
+
+        <section id="leis" tabindex="-1">
+            <h2>2. O que diz a Lei no Brasil?</h2>
+            <p>No Brasil, o cyberbullying é tratado com severidade pela legislação:</p>
+            <ul>
+                <li><strong>Lei nº 13.185/2015:</strong> Institui o Programa de Combate à Intimidação Sistemática (Bullying) em todo o território nacional, obrigando estabelecimentos de ensino a realizarem medidas de prevenção e conscientização.</li>
+                <li><strong>Lei nº 14.811/2024:</strong> Incluiu o bullying e o cyberbullying no Código Penal Brasileiro. O cyberbullying passou a ser tipificado como crime, com penas que podem incluir reclusão e multa para os responsáveis (ou medidas socioeducativas, no caso de adolescentes).</li>
+            </ul>
+        </section>
+
+        <section id="causas" tabindex="-1">
+            <h2>3. Principais Causas</h2>
+            <p>Entre os fatores que impulsionam o cyberbullying entre jovens estão:</p>
+            <ul>
+                <li><strong>Sensação de Impunidade:</strong> A falsa ideia de que perfis falsos ou telas garantem o anonimato definitivo.</li>
+                <li><strong>Desconexão Empática:</strong> Não ver a reação presencial da vítima dificulta a percepção do dano causado.</li>
+                <li><strong>Pressão Social e Busca por Engajamento:</strong> Desejo de obter curtidas, popularidade ou validação em grupos de pares.</li>
+                <li><strong>Falta de Orientação Digital:</strong> Uso das redes sem acompanhamento sobre etiqueta e responsabilidade digital.</li>
+            </ul>
+        </section>
+
+        <section id="solucoes" tabindex="-1">
+            <h2>4. Soluções e Ações no Colégio (1.500 Alunos)</h2>
+            <p>Em uma comunidade escolar com <strong>1.500 alunos</strong>, a abrangência exige ações estruturadas e preventivas:</p>
+            
+            <div class="highlight-box">
+                <h3>Plano de Ação Escolar:</h3>
+                <ul>
+                    <li><strong>Comitê Anti-Bullying:</strong> Criação de uma comissão com representação de alunos, professores, psicólogos escolares e pais.</li>
+                    <li><strong>Aulas de Cidadania Digital:</strong> Integração de temas sobre uso responsável da tecnologia na grade curricular.</li>
+                    <li><strong>Canal de Denúncia Anônimo:</strong> Disponibilização de um formulário seguro e protegido para relatos de incidentes.</li>
+                    <li><strong>Protocolos de Acolhimento:</strong> Suporte psicológico imediato às vítimas e mediação pedagógica/restaurativa para os envolvidos.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="midia" tabindex="-1">
+            <h2>5. Material Visual e Educativo</h2>
+            <div class="media-container">
+                
+                <figure class="media-card">
+                    <img src="https://via.placeholder.com/800x400?text=Conscientizacao+Cyberbullying" 
+                         alt="Ilustração mostrando mãos segurando telefones celulares com mensagens de apoio e o texto 'Respeito na Rede'." />
+                    <figcaption>Figura 1: Campanhas digitais promovem o uso consciente das redes no ambiente escolar.</figcaption>
+                </figure>
+
+                <div class="media-card">
+                    <h3>Vídeo Educativo: Respeito no Ambiente Digital</h3>
+                    <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+                        <iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" 
+                                title="Vídeo sobre conscientização contra o cyberbullying" 
+                                style="position: absolute; top:0; left: 0; width: 100%; height: 100%; border:0;" 
+                                allowfullscreen></iframe>
+                    </div>
+                    <p><em>Nota de Acessibilidade: O vídeo possui legendas ativáveis diretamente no player.</em></p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="ajuda" tabindex="-1">
+            <h2>6. Precisa de Ajuda?</h2>
+            <p>Se você ou alguém do colégio está passando por uma situação de cyberbullying, procure suporte imediatamente. Você não está sozinho.</p>
+            <ul>
+                <li><strong>Orientação Educacional do Colégio:</strong> Procure a sala da psicologia/orientação no Bloco B.</li>
+                <li><strong>SaferNet Brasil:</strong> Orientação e denúncias anônimas de crimes na internet (<a href="https://new.safernet.org.br" target="_blank" rel="noopener">safernet.org.br</a>).</li>
+                <li><strong>Disque 100:</strong> Disque Direitos Humanos (gratuito e confidencial).</li>
+            </ul>
+            <a href="#ajuda" class="btn-help" role="button">Falar com a Orientação Escolar</a>
+        </section>
+
+    </main>
+
+    <footer role="contentinfo">
+        <p>&copy; 2026 Colégio Integrado — Campanha Permanente de Combate ao Cyberbullying</p>
+        <p><small>Página desenvolvida seguindo as diretrizes WCAG 2.1 de Acessibilidade Web.</small></p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btnContrast = document.getElementById('btn-contrast');
+            const btnIncrease = document.getElementById('btn-increase-font');
+            const btnDecrease = document.getElementById('btn-decrease-font');
+            const btnReset = document.getElementById('btn-reset-font');
+
+            let currentFontSize = 100; // Porcentagem do tamanho base da fonte
+
+            // Alternar Alto Contraste
+            btnContrast.addEventListener('click', () => {
+                document.body.classList.toggle('high-contrast');
+                const isHighContrast = document.body.classList.contains('high-contrast');
+                btnContrast.setAttribute('aria-pressed', isHighContrast);
+            });
+
+            // Aumentar Fonte
+            btnIncrease.addEventListener('click', () => {
+                if (currentFontSize < 150) {
+                    currentFontSize += 10;
+                    document.documentElement.style.fontSize = `${currentFontSize}%`;
+                }
+            });
+
+            // Diminuir Fonte
+            btnDecrease.addEventListener('click', () => {
+                if (currentFontSize > 80) {
+                    currentFontSize -= 10;
+                    document.documentElement.style.fontSize = `${currentFontSize}%`;
+                }
+            });
+
+            // Resetar Fonte
+            btnReset.addEventListener('click', () => {
+                currentFontSize = 100;
+                document.documentElement.style.fontSize = '100%';
+            });
+        });
+    </script>
+</body>
+</html>
